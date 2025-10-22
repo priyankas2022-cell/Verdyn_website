@@ -1,0 +1,392 @@
+.services {
+  background: #ffffff; /* Changed from dark gray to white */
+  position: relative;
+  overflow: hidden;
+}
+
+.services::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(46, 204, 113, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 80% 80%, rgba(52, 152, 219, 0.1) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.services-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.services-intro {
+  font-size: 1.2rem;
+  color: #34495e; /* Changed from light-gray to dark-gray for better contrast on white */
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  /* Changed from solid color to gradient */
+  background: linear-gradient(135deg, #0a2e0a, #3498db, #0a2e0a);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-align: center;
+  margin-bottom: 1rem;
+  animation: fadeInUp 0.8s ease;
+}
+
+/* Removed underline from Our Services title */
+.title-underline {
+  display: none;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 3rem;
+  perspective: 1000px;
+}
+
+.service-card {
+  background: #ffffff; /* Changed from dark gray to white */
+  padding: 3rem;
+  border-radius: 15px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1); /* Increased shadow for better depth */
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+  animation: fadeInUp 0.6s ease both;
+  transform-style: preserve-3d;
+}
+
+/* Specific styling for the Consulting Services card */
+.service-card:nth-child(1) {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('/images/consulting_background.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Specific styling for the Software Development card */
+.service-card:nth-child(2) {
+  background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+              url('/images/software_development.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.service-card:nth-child(1) { 
+  animation-delay: 0.1s; 
+  color: #2c3e50; /* Dark text for better contrast on background image */
+}
+
+/* Text styling for Consulting Services card */
+.service-card:nth-child(1) h3,
+.service-card:nth-child(1) .service-description,
+.service-card:nth-child(1) .service-features li {
+  color: #ffffff; /* Light text for better readability on dark background */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+}
+
+.service-card:nth-child(1) .checkmark {
+  color: #3498db; /* Blue checkmarks for better visibility on dark background */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); /* Subtle shadow for better visibility */
+}
+
+/* Text styling for Software Development card */
+.service-card:nth-child(2) h3,
+.service-card:nth-child(2) .service-description,
+.service-card:nth-child(2) .service-features li {
+  color: #ffffff; /* Light text for better readability on dark background */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+}
+
+.service-card:nth-child(2) .checkmark {
+  color: #3498db; /* Blue checkmarks for better visibility on dark background */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); /* Subtle shadow for better visibility */
+}
+.service-card:nth-child(2) { animation-delay: 0.2s; }
+.service-card:nth-child(3) { animation-delay: 0.3s; }
+.service-card:nth-child(4) { animation-delay: 0.4s; }
+.service-card:nth-child(5) { animation-delay: 0.5s; }
+.service-card:nth-child(6) { animation-delay: 0.6s; }
+
+.service-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #3498db, var(--primary-blue));
+  transform: scaleX(0);
+  transition: transform 0.4s ease;
+}
+
+.service-card::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.05), rgba(46, 204, 113, 0.05)); /* Reduced opacity for light theme */
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  z-index: -1;
+}
+
+/* .service-card:hover::after {
+  opacity: 1;
+} */
+
+/* Special hover effect for Consulting Services card */
+/* .service-card:nth-child(1):hover::after {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(46, 204, 113, 0.2));
+} */
+
+/* Special hover effect for Software Development card */
+/* .service-card:nth-child(2):hover::after {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(46, 204, 113, 0.2));
+} */
+
+/* Special hover effect for AI & Machine Learning card */
+/* .service-card:nth-child(3):hover::after {
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.2), rgba(46, 204, 113, 0.2));
+} */
+
+/* Specific styling for the AI & Machine Learning card */
+.service-card:nth-child(3) {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+              url('/images/AI & Machine Learning.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Specific styling for the Cloud Solutions card */
+.service-card:nth-child(6) {
+  background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), 
+              url('/images/Cloud_solutions.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Specific styling for the Web Design & Development card */
+.service-card:nth-child(4) {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+              url('/images/web_dev_background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Specific styling for the Client Staffing card */
+.service-card:nth-child(5) {
+  background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), 
+              url('/images/client_staffing_background.jpeg');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+/* Text styling for AI & Machine Learning card */
+.service-card:nth-child(3) h3,
+.service-card:nth-child(3) .service-description,
+.service-card:nth-child(3) .service-features li {
+  color: #ffffff; /* Light text for better readability on dark background */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+}
+
+.service-card:nth-child(3) .checkmark {
+  color: #3498db; /* Blue checkmarks for better visibility on dark background */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); /* Subtle shadow for better visibility */
+}
+
+/* Text styling for Cloud Solutions card */
+.service-card:nth-child(6) h3,
+.service-card:nth-child(6) .service-description,
+.service-card:nth-child(6) .service-features li {
+  color: #ffffff; /* Light text for better readability on dark background */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+}
+
+.service-card:nth-child(6) .checkmark {
+  color: #3498db; /* Blue checkmarks for better visibility on dark background */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); /* Subtle shadow for better visibility */
+}
+
+/* Text styling for Web Design & Development card */
+.service-card:nth-child(4) h3,
+.service-card:nth-child(4) .service-description,
+.service-card:nth-child(4) .service-features li {
+  color: #ffffff; /* Light text for better readability on dark background */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+}
+
+.service-card:nth-child(4) .checkmark {
+  color: #3498db; /* Blue checkmarks for better visibility on dark background */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); /* Subtle shadow for better visibility */
+}
+
+/* Text styling for Client Staffing card */
+.service-card:nth-child(5) h3,
+.service-card:nth-child(5) .service-description,
+.service-card:nth-child(5) .service-features li {
+  color: #ffffff; /* Light text for better readability on dark background */
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5); /* Text shadow for better readability */
+}
+
+.service-card:nth-child(5) .checkmark {
+  color: #3498db; /* Blue checkmarks for better visibility on dark background */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); /* Subtle shadow for better visibility */
+}
+
+/* .service-card:hover::before {
+  transform: scaleX(1);
+} */
+
+/* Default hover effect for all service cards */
+.service-card:hover {
+  transform: scale(1.05) translateZ(50px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Specific hover effect for Consulting Services card */
+.service-card:nth-child(1) {
+  z-index: 1;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.service-card:nth-child(1):hover {
+  transform: scale(1.15) translateZ(50px);
+  box-shadow: 0 40px 60px rgba(0, 0, 0, 0.4);
+  z-index: 100;
+  transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+/* Specific hover effect for Cloud Solutions card */
+.service-card:nth-child(6):hover {
+  transform: scale(1.05) translateZ(50px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  z-index: 10;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.service-icon-wrapper {
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 1.5rem;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(52, 152, 219, 0.1), rgba(46, 204, 113, 0.1)); /* Reduced opacity for light theme */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05); /* Reduced shadow for light theme */
+}
+
+/* .service-card:hover .service-icon-wrapper {
+  background: linear-gradient(135deg, #3498db, var(--primary-blue));
+  transform: scale(1.1) rotate(5deg);
+  box-shadow: 0 8px 25px rgba(52, 152, 219, 0.2);
+} */
+
+.service-icon {
+  font-size: 3rem;
+  display: inline-block;
+  transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  animation: float 3s ease-in-out infinite;
+  filter: grayscale(0);
+  color: #2c3e50; /* Dark blue for better visibility on light background */
+}
+
+/* .service-card:hover .service-icon {
+  transform: scale(1.1);
+  animation: none;
+  filter: brightness(0) invert(1);
+} */
+
+.service-card h3 {
+  font-size: 1.7rem;
+  color: #2c3e50; /* Changed from white to dark blue for better contrast on white */
+  margin-bottom: 1.2rem;
+  font-weight: 600;
+}
+
+.service-description {
+  font-size: 1.1rem;
+  color: #34495e; /* Changed from light-gray to dark-gray for better contrast on white */
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.service-features {
+  list-style: none;
+  padding: 0;
+}
+
+.service-features li {
+  font-size: 0.95rem;
+  color: #34495e; /* Changed from light-gray to dark-gray for better contrast on white */
+  margin-bottom: 0.8rem;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.checkmark {
+  color: #3498db; /* Blue checkmarks instead of green */
+  font-weight: bold;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.feature-icon {
+  color: #3498db; /* Blue icons for better visibility */
+  font-size: 1.2rem;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.service-card:nth-child(1) .feature-icon {
+  color: #3498db; /* Blue icons for better visibility on dark background */
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.3); /* Subtle shadow for better visibility */
+}
+
+@media (max-width: 768px) {
+  .services-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .service-card {
+    padding: 2.5rem;
+  }
+
+  .service-icon {
+    font-size: 3rem;
+  }
+
+  .service-card h3 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+}
